@@ -44,6 +44,18 @@ def test_setup_kivy_windows():
         os.environ.pop("KIVY_NO_CONSOLELOG")
 
 
+def test_setup_kivy_windows_arm64():
+    from mydevoirs.__main__ import configure_env
+
+    with patch("mydevoirs.__main__.platform.system", return_value="Windows"), patch(
+        "mydevoirs.__main__.platform.machine", return_value="ARM64"
+    ):
+        os.environ.pop("KIVY_GL_BACKEND", None)
+        configure_env()
+        assert os.environ.get("KIVY_GL_BACKEND", None) == "sdl2"
+        os.environ.pop("KIVY_GL_BACKEND", None)
+
+
 @pytest.mark.parametrize(
     "texte, exp_ret, file_ver, in_file",
     [
